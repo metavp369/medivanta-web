@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@theme {
+  --color-navy:#082B5B; --color-link:#0672B8; --color-gold:#F39A18; --color-mist:#EAF2F8;
+  --font-sans:"Manrope Variable",ui-sans-serif,system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:focus-visible{outline:3px solid var(--color-link);outline-offset:3px}
