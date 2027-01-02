@@ -1,4 +1,6 @@
 import { createHash } from "node:crypto";
+import { after } from "next/server";
+import { alertTeam } from "./alert";
 import { canDeliver } from "./mail";
 
 /* What every form on this site shares: where a request may come from, size, duplicates, and how many per visitor. */
@@ -72,7 +74,9 @@ export async function submit<T>(request: Request, { prefix, read, deliver }: Rul
     return Response.json({ reference, status: "accepted" }, { status: 202 });
   } catch (error) {
     sent.delete(key);
-    console.error("delivery failed", reference, (error as { code?: string }).code ?? "unknown");
+    const code = (error as { code?: string }).code ?? "unknown";
+    console.error("delivery failed", reference, code);
+    after(() => alertTeam(reference, code));
     return fail(502, "delivery_failed");
   }
 }
