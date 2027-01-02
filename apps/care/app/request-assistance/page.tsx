@@ -1,6 +1,6 @@
 import { Icon, type IconName } from "../icons";
 import { band, wrap } from "../styles";
-import { canDeliver } from "../api/enquiry/deliver";
+import { canDeliver } from "../api/mail";
 import Form from "./form";
 
 export const metadata = { title: "Request assistance", description: "Send MEDIVANTA CARE a short enquiry about travelling abroad for care." };

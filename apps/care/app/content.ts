@@ -27,8 +27,8 @@ export const services: Service[] = [
     short: "Aligning consultation dates, diagnostic schedules, and hospital admission windows before you fly.",
     full: "Aligning consultation dates, diagnostic windows, and hospital admission schedules to fit your travel dates. Only the hospital can confirm an appointment." },
   { icon: "flight", title: "Travel assistance",
-    short: "Guidance on flight routing, accessible airport transfers, and local transport for patients and companions.",
-    full: "Practical help with flight options, airport pickup arrangements, and accessible local transport for you and a companion." },
+    short: "Guidance on flight routing, airport pickup, and local transport for patients and companions.",
+    full: "Practical help with flight options, airport pickup arrangements, and local transport for you and a companion." },
   { icon: "badge", title: "Visa documentation guidance",
     short: "Clear checklists for medical visa invitations and supporting paperwork required by embassies.",
     full: "Clear checklists for medical visa invitation letters and supporting paperwork required by embassies." },
@@ -59,7 +59,7 @@ export const steps: Step[] = [
     expect: "Clear communication of hospital schedules and administrative requirements." },
   { icon: "flight_takeoff", title: "Travel planning",
     short: "We help organise flights, nearby accommodation, and visa documentation checklists for you and a companion.",
-    full: "We help you prepare visa documentation checklists, coordinate flight timing around your appointments, arrange accessible airport transfers, and locate calm accommodation near the hospital.",
+    full: "We help you prepare visa documentation checklists, coordinate flight timing around your appointments, arrange airport pickup, and locate calm accommodation near the hospital.",
     expect: "Practical, step-by-step checklists before departure." },
   { icon: "verified_user", title: "Continued support",
     short: "During your stay and after you return home, we coordinate follow-up communication with your care team.",
@@ -71,8 +71,10 @@ export const faqs: [question: string, answer: string][] = [
   ["Do you give medical advice?", "No. MEDIVANTA CARE provides non-clinical coordination only. Licensed medical professionals at your chosen hospital provide all medical advice, diagnoses, and treatment."],
   ["Which hospital will I go to?", "You choose the hospital that feels right for you. We coordinate care in India. We help coordinate administrative enquiries with international patient departments."],
   ["Can you guarantee a visa?", "No. Visa decisions are made solely by the relevant embassy or immigration authority. We provide checklists for supporting documents and hospital invitation letters."],
+  ["What does it cost?", "Sending an enquiry is free, and this website does not take payments. If you decide to go ahead, we charge a coordination fee, and you see it in writing before you agree to anything. Some hospitals may also pay us. We will tell you which ones before you choose. Hospital, travel and accommodation costs are separate."],
   ["What should I send first?", "Start with your name, country of residence, preferred language, the type of care you are exploring, and how to reach you. Please do not send medical reports, diagnoses, or identity documents."],
   ["Can a family member travel with me?", "Yes. We coordinate travel and nearby accommodation options with both the patient and a companion in mind. Visa decisions for companions are also made by the relevant authority."],
+  ["Can I have my details deleted?", "Yes. Use the Your data page, linked at the bottom of every page, to ask for a copy, a correction or deletion, or to withdraw your consent."],
 ];
 
 export const weDo = [
@@ -108,6 +110,8 @@ export const legal: Record<"privacy" | "terms" | "disclaimer", Legal> = {
     sections: [
       ["Details we ask for", "When you submit an initial enquiry, we only ask for your name, country of residence, preferred language, general type of care, and contact method."],
       ["Details we do not want", "Please do not send medical reports, diagnoses, or identity documents through this website."],
+      ["Cookies", "This website sets no cookies and has no analytics, advertising or social media trackers, so it shows no cookie banner."],
+      ["Your choices", "You can ask for a copy of your details, a correction or deletion, or withdraw your consent, on the Your data page linked at the bottom of every page."],
     ],
   },
   terms: {
