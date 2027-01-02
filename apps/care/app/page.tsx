@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { faqs, services, steps, weDo, weDoNot } from "./content";
 import { Icon } from "./icons";
+import { RouteMap } from "./route-map";
 import { band, card, cta, textLink, wrap } from "./styles";
 import { Closing, Faqs } from "./ui";
 
@@ -39,7 +40,7 @@ export default function Home() {
       <section className={band}>
         <div className={`${wrap} grid items-center gap-8 lg:grid-cols-12`}>
           <div className="space-y-4 lg:col-span-7">
-            <h1 className="h1">Your medical journey abroad, coordinated with care</h1>
+            <h1 className="h1">Treatment in India, coordinated from your first message to your return home</h1>
             <p className="max-w-prose">
               We coordinate your hospital, travel, and communication arrangements while licensed medical professionals
               provide all clinical care.
@@ -51,18 +52,8 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div className="mx-auto w-full max-w-md rounded-card bg-mist p-8 shadow-card lg:col-span-5">
-            <svg viewBox="0 0 360 220" fill="none" role="img" aria-label="A curved flight route connecting home and a care destination">
-              <path d="M24 176C96 146 264 146 336 176" stroke="#082B5B" strokeOpacity=".12" strokeWidth="1.5" strokeLinecap="round" />
-              <path d="M44 166C92 84 198 38 308 66" stroke="#00A3E0" strokeWidth="2" strokeDasharray="5 6" strokeLinecap="round" />
-              <circle cx="44" cy="166" r="6" fill="#fff" stroke="#082B5B" strokeWidth="2.5" />
-              <circle cx="316" cy="68" r="7" fill="#fff" stroke="#0672B8" strokeWidth="2.5" />
-              <circle cx="316" cy="68" r="2.5" fill="#082B5B" />
-              <g transform="translate(208 54) rotate(-8)">
-                <path d="M-12 4L14 -2L-4 12L-6 5L-12 4Z" fill="#082B5B" />
-                <path d="M-12 4L14 -2L-2 -6L-4 1L-12 4Z" fill="#0672B8" />
-              </g>
-            </svg>
+          <div className="mx-auto w-full max-w-md rounded-card bg-mist p-4 shadow-card lg:col-span-5">
+            <RouteMap />
           </div>
         </div>
       </section>

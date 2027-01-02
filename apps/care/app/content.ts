@@ -6,7 +6,7 @@ export const noRecords = "Please do not send medical reports, diagnoses or ident
 export const nav = [
   ["/about", "About"],
   ["/services", "Services"],
-  ["/destinations", "Destinations"],
+  ["/destinations", "Care in India"],
   ["/how-it-works", "How it works"],
   ["/patient-support", "Patient support"],
   ["/contact", "Contact"],

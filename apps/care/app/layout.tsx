@@ -6,7 +6,7 @@ import { Footer } from "./ui";
 
 export const metadata: Metadata = {
   title: { default: "MEDIVANTA CARE | International medical travel coordination", template: "%s | MEDIVANTA CARE" },
-  description: "Administrative coordination for patients travelling abroad for treatment.",
+  description: "Administrative coordination for patients travelling to India for treatment.",
   icons: { icon: "/m-draft.svg" },
   robots: { index: false, follow: false }, // remove at approved launch
 };
