@@ -46,8 +46,8 @@ export const services: Service[] = [
 export type Step = { icon: IconName; title: string; short: string; full: string; expect: string };
 export const steps: Step[] = [
   { icon: "edit_note", title: "Submit your enquiry",
-    short: "Tell us where you live, the type of care you are exploring, and how to reach you. Please do not send medical records.",
-    full: "Share your name, country of residence, the type of care you are exploring, and your preferred contact method. Do not send medical reports, diagnoses, or identity documents in this initial form.",
+    short: "Tell us where you live, your preferred language, the type of care you are exploring, and how to reach you. Please do not send medical records.",
+    full: "Share your name, country of residence, preferred language, the type of care you are exploring, and how to reach you. Do not send medical reports, diagnoses, or identity documents in this initial form.",
     expect: "A short form that asks only for the basics." },
   { icon: "support_agent", title: "Initial coordination",
     short: "A coordinator reviews your practical needs, preferred language, and travel timeline in plain English.",
@@ -71,7 +71,7 @@ export const faqs: [question: string, answer: string][] = [
   ["Do you give medical advice?", "No. MEDIVANTA CARE provides non-clinical coordination only. Licensed medical professionals at your chosen hospital provide all medical advice, diagnoses, and treatment."],
   ["Which hospital will I go to?", "You choose the hospital that feels right for you. We coordinate care in India. We help coordinate administrative enquiries with international patient departments."],
   ["Can you guarantee a visa?", "No. Visa decisions are made solely by the relevant embassy or immigration authority. We provide checklists for supporting documents and hospital invitation letters."],
-  ["What should I send first?", "Start with your name, country of residence, the type of care you are exploring, and how to reach you. Please do not send medical reports, diagnoses, or identity documents."],
+  ["What should I send first?", "Start with your name, country of residence, preferred language, the type of care you are exploring, and how to reach you. Please do not send medical reports, diagnoses, or identity documents."],
   ["Can a family member travel with me?", "Yes. We coordinate travel and nearby accommodation options with both the patient and a companion in mind. Visa decisions for companions are also made by the relevant authority."],
 ];
 
@@ -106,7 +106,7 @@ export const legal: Record<"privacy" | "terms" | "disclaimer", Legal> = {
     title: "Privacy policy",
     intro: "How the details in your enquiry are handled.",
     sections: [
-      ["Details we ask for", "When you submit an initial enquiry, we only ask for your name, country of residence, general type of care, and contact method."],
+      ["Details we ask for", "When you submit an initial enquiry, we only ask for your name, country of residence, preferred language, general type of care, and contact method."],
       ["Details we do not want", "Please do not send medical reports, diagnoses, or identity documents through this website."],
     ],
   },

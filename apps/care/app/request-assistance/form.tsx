@@ -4,16 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { noRecords } from "../content";
 import { Icon, type IconName } from "../icons";
 import { card, cta, textLink } from "../styles";
-import { careTypes, validate, type Enquiry, type Errors } from "./enquiry";
-
-/* Server delivery stays off until this is set to a working route, such as /api/enquiry (decision D-01).
-   The route must answer 202 with { reference } only after the enquiry has really been delivered. */
-const api = process.env.NEXT_PUBLIC_ENQUIRY_API;
-const address = process.env.NEXT_PUBLIC_ENQUIRY_EMAIL;
-const mode = api ? "server" : address && !address.endsWith("@example.com") ? "email" : "closed";
-
-/* Sent with each enquiry as the consent record. Change it whenever the privacy policy changes. */
-const policyVersion = "draft-1";
+import { careTypes, languages, policyVersion, validate, type Enquiry, type Errors } from "./enquiry";
 
 type Status = "editing" | "sending" | "limited" | "failed";
 
@@ -41,7 +32,7 @@ function FieldError({ id, text }: { id: string; text?: string }) {
   );
 }
 
-export default function Form() {
+export default function Form({ open }: { open: boolean }) {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("editing");
   const [reference, setReference] = useState("");
@@ -56,12 +47,12 @@ export default function Form() {
 
   async function send(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (mode === "closed" || sending) return;
+    if (!open || sending) return;
     const form = e.currentTarget;
     const data = new FormData(form);
     const text = (key: string) => String(data.get(key) ?? "").trim();
     const enquiry: Enquiry = {
-      name: text("name"), country: text("country"), care: text("care"), reply: text("reply"), consent: data.has("consent"),
+      name: text("name"), country: text("country"), language: text("language"), care: text("care"), reply: text("reply"), consent: data.has("consent"),
     };
     const show = (found: Errors) => {
       setErrors(found);
@@ -73,22 +64,16 @@ export default function Form() {
     if (Object.keys(found).length) return show(found);
     setErrors({});
 
-    if (mode === "email") {
-      const body = `Name: ${enquiry.name}\nCountry: ${enquiry.country}\nType of care: ${careTypes[enquiry.care as keyof typeof careTypes]}\nReply to: ${enquiry.reply}`;
-      window.location.href = `mailto:${address}?subject=Medical%20travel%20enquiry&body=${encodeURIComponent(body)}`;
-      return;
-    }
-
     setStatus("sending");
     const body = JSON.stringify({ ...enquiry, policyVersion, website: text("website") });
     // Retrying the same details reuses the key, so the server can avoid a duplicate.
     if (attempt.current.body !== body) attempt.current = { body, key: crypto.randomUUID() };
     try {
-      const res = await fetch(api!, {
+      const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Idempotency-Key": attempt.current.key },
         body,
-        signal: AbortSignal.timeout(20_000),
+        signal: AbortSignal.timeout(30_000),
       });
       if (res.status === 429) return setStatus("limited");
       const reply = await res.json();
@@ -136,6 +121,17 @@ export default function Form() {
     </div>
   );
 
+  const select = (name: "language" | "care", label: string, options: Record<string, string>) => (
+    <div>
+      <label htmlFor={name} className="mb-2 block font-bold">{label}</label>
+      <select id={name} name={name} disabled={sending} className={`${field} ${fill}`}
+        aria-invalid={errors[name] ? true : undefined} aria-describedby={errors[name] ? `${name}-error` : undefined}>
+        {Object.entries(options).map(([value, text]) => <option key={value} value={value}>{text}</option>)}
+      </select>
+      <FieldError id={`${name}-error`} text={errors[name]} />
+    </div>
+  );
+
   return (
     <div className="space-y-4">
       {status === "failed" && (
@@ -149,7 +145,7 @@ export default function Form() {
           before sending again.
         </Alert>
       )}
-      {mode === "closed" && (
+      {!open && (
         <p className="rounded-card border-2 border-navy p-4 font-bold">
           Enquiries are not open yet. You can look through the form, but it cannot be sent.
         </p>
@@ -159,14 +155,8 @@ export default function Form() {
       <form method="post" noValidate onSubmit={send} className={`${card} space-y-5 border border-mist lg:p-8`}>
         {input("name", "Name", "Your full name", 100, "name")}
         {input("country", "Country of residence", "Where you live now", 80, "country-name")}
-        <div>
-          <label htmlFor="care" className="mb-2 block font-bold">Type of care</label>
-          <select id="care" name="care" disabled={sending} className={`${field} ${fill}`}
-            aria-invalid={errors.care ? true : undefined} aria-describedby={errors.care ? "care-error" : undefined}>
-            {Object.entries(careTypes).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </select>
-          <FieldError id="care-error" text={errors.care} />
-        </div>
+        {select("language", "Preferred language", languages)}
+        {select("care", "Type of care", careTypes)}
         {input("reply", "Email or phone", "Email address or phone number", 150)}
         <div hidden><input name="website" tabIndex={-1} autoComplete="off" aria-label="Leave this empty" /></div>
         <div>
@@ -181,16 +171,15 @@ export default function Form() {
           </div>
           <FieldError id="consent-error" text={errors.consent} />
         </div>
-        <button disabled={mode === "closed" || !ready || sending} aria-busy={sending}
-          className={`${cta} px-6 disabled:cursor-not-allowed disabled:opacity-100 ${mode === "closed" ? "disabled:bg-mist" : "disabled:bg-gold/60"}`}>
+        <button disabled={!open || !ready || sending} aria-busy={sending}
+          className={`${cta} px-6 disabled:cursor-not-allowed disabled:opacity-100 ${open ? "disabled:bg-gold/60" : "disabled:bg-mist"}`}>
           {sending && <Icon name="hourglass_top" className="size-5" />}
-          {mode === "closed" ? "Enquiries are not open yet"
+          {!open ? "Enquiries are not open yet"
             : sending ? "Sending enquiry..."
             : status === "failed" ? "Try again"
-            : mode === "email" ? "Open email to send" : "Send enquiry"}
+            : "Send enquiry"}
         </button>
-        {mode === "email" && <p>This opens your email app. Nothing is sent until you press send there.</p>}
-        {mode !== "closed" && <noscript><p className="font-bold">This form needs JavaScript to send an enquiry.</p></noscript>}
+        {open && <noscript><p className="font-bold">This form needs JavaScript to send an enquiry.</p></noscript>}
       </form>
     </div>
   );

@@ -1,5 +1,6 @@
 import { Icon, type IconName } from "../icons";
 import { band, wrap } from "../styles";
+import { canDeliver } from "../api/enquiry/deliver";
 import Form from "./form";
 
 export const metadata = { title: "Request assistance", description: "Send MEDIVANTA CARE a short enquiry about travelling abroad for care." };
@@ -21,7 +22,7 @@ export default function Page() {
           </p>
         </div>
         <div className="grid items-start gap-8 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-7"><Form /></div>
+          <div className="min-w-0 lg:col-span-7"><Form open={canDeliver} /></div>
           <aside aria-labelledby="next" className="space-y-4 rounded-card bg-mist p-6 lg:col-span-5 lg:p-8">
             <h2 id="next" className="h3 font-extrabold">What happens next</h2>
             <ol className="space-y-4">
