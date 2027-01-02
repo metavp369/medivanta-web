@@ -55,7 +55,7 @@ export const steps: Step[] = [
     expect: "Unhurried answers about logistics, never medical advice or pressure to book." },
   { icon: "local_hospital", title: "Hospital coordination",
     short: "With your permission, we contact hospitals you are considering so licensed specialists can review your case and offer appointments.",
-    full: "Once you choose a destination or hospital to enquire with, and with your permission, we contact its international patient department. If its clinicians need your medical records, we explain how to share them securely with the hospital.",
+    full: "Once you choose a hospital to enquire with, and with your permission, we contact its international patient department. If its clinicians need your medical records, we explain how to share them securely with the hospital.",
     expect: "Clear communication of hospital schedules and administrative requirements." },
   { icon: "flight_takeoff", title: "Travel planning",
     short: "We help organise flights, nearby accommodation, and visa documentation checklists for you and a companion.",
@@ -69,7 +69,7 @@ export const steps: Step[] = [
 
 export const faqs: [question: string, answer: string][] = [
   ["Do you give medical advice?", "No. MEDIVANTA CARE provides non-clinical coordination only. Licensed medical professionals at your chosen hospital provide all medical advice, diagnoses, and treatment."],
-  ["Which hospital will I go to?", "You choose the destination and hospital that feel right for you. We help coordinate administrative enquiries with international patient departments."],
+  ["Which hospital will I go to?", "You choose the hospital that feels right for you. We coordinate care in India. We help coordinate administrative enquiries with international patient departments."],
   ["Can you guarantee a visa?", "No. Visa decisions are made solely by the relevant embassy or immigration authority. We provide checklists for supporting documents and hospital invitation letters."],
   ["What should I send first?", "Start with your name, country of residence, the type of care you are exploring, and how to reach you. Please do not send medical reports, diagnoses, or identity documents."],
   ["Can a family member travel with me?", "Yes. We coordinate travel and nearby accommodation options with both the patient and a companion in mind. Visa decisions for companions are also made by the relevant authority."],
@@ -86,14 +86,11 @@ export const weDoNot = [
   ["Guarantee visas", "Visa decisions are made solely by the relevant embassy or immigration authority."],
 ];
 
-/* [name, name as used in a sentence] */
-export const destinations = [
-  ["India", "India"],
-  ["Turkey", "Turkey"],
-  ["Thailand", "Thailand"],
-  ["United Arab Emirates", "the United Arab Emirates"],
-  ["Singapore", "Singapore"],
-  ["Malaysia", "Malaysia"],
+/* India is the only destination at launch. No hospital partnerships are confirmed, so do not imply any. */
+export const india: { icon: IconName; title: string; text: string }[] = [
+  { icon: "local_hospital", title: "You choose the hospital", text: "We contact the hospitals in India that you are considering. We do not own, endorse or rank hospitals, and each hospital decides whether it can treat you." },
+  { icon: "badge", title: "Visa paperwork", text: "We provide checklists for supporting documents and hospital invitation letters. Visa decisions are made solely by the Indian authorities." },
+  { icon: "flight", title: "Travel and stay", text: "We help with flight options, airport pickup, interpretation, and a place to stay near the hospital for you and a companion." },
 ];
 
 export const about: { icon: IconName; title: string; text: string }[] = [
