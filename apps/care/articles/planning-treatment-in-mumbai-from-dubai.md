@@ -2,7 +2,7 @@
 title: Planning treatment in Mumbai from Dubai: a step-by-step timeline
 description: What to arrange, and in what order, if you live in Dubai and are considering treatment in Mumbai.
 checked: 2027-01-02
-approved:
+approved: 2027-01-02
 ---
 Treatment in Mumbai can be easier to plan from Dubai than from most places. The flight is short, and you may already have family in the city. The difficult part is doing things in the right order.
 

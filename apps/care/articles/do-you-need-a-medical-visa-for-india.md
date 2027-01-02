@@ -2,7 +2,7 @@
 title: Do you need a medical visa for India? Indian passport, OCI and foreign passport compared
 description: Who needs a medical visa for treatment in India, who does not, and what changed in late 2026.
 checked: 2027-01-02
-approved:
+approved: 2027-01-02
 ---
 **The short answer:** it depends on the passport you travel on, not on where you live.
 
