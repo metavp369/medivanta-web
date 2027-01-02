@@ -42,7 +42,7 @@ export default function Header() {
             <span className="max-[350px]:sr-only">MEDIVANTA <br /><span className="text-link">CARE</span></span>
           </span>
         </Link>
-        <nav aria-label="Primary" className="hidden items-center whitespace-nowrap xl:flex">{links("")}</nav>
+        <nav aria-label="Primary" className="hidden items-center whitespace-nowrap xl:flex">{links("xl:px-1.5 xl:text-[15px]")}</nav>
         <div className="flex shrink-0 items-center gap-2">
           <Link href="/request-assistance" className={`${cta} px-4 sm:px-6`}>
             <span>Get <span className="max-sm:hidden">medical </span>assistance</span>

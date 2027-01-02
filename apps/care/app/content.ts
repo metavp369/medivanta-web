@@ -9,6 +9,7 @@ export const nav = [
   ["/destinations", "Care in India"],
   ["/how-it-works", "How it works"],
   ["/patient-support", "Patient support"],
+  ["/blog", "Blog"],
   ["/contact", "Contact"],
 ] as const;
 
