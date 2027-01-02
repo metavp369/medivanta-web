@@ -1,43 +1,133 @@
 /* All wording is draft and needs approval. */
-export type Row = [string, string];
-export const services: Row[] = [
-  ["International patient assistance", "A single point of contact for your questions and next steps."],
-  ["Hospital coordination", "Communication with healthcare providers, subject to availability."],
-  ["Treatment enquiry management", "Organising your enquiry so a provider can respond to it."],
-  ["Medical appointment coordination", "Requesting appointment times. A time is confirmed only by the provider."],
-  ["Travel assistance", "Planning flights and transfers around your appointments."],
-  ["Visa documentation guidance", "Pointing you to the documents and official sources. Approval is never guaranteed."],
-  ["Accommodation assistance", "Arranging options for you and your companions."],
-  ["Language and communication support", "Helping you and the provider understand each other on arrangements."],
-  ["Post-travel follow-up coordination", "Reminders based on your treating provider's instructions."],
-];
-export const steps: Row[] = [
-  ["Submit your enquiry", "Share your requirements and contact details."],
-  ["Initial coordination", "We review your enquiry and clarify what needs arranging."],
-  ["Hospital coordination", "With your permission, we contact relevant providers, subject to availability."],
-  ["Travel planning", "Help with travel, accommodation and documents."],
-  ["Continued support", "We stay in contact throughout the agreed journey."],
-];
-export const faqs: Row[] = [
-  ["Do you give medical advice?", "No. Qualified healthcare providers make all medical decisions. We help with the arrangements around them."],
-  ["Which hospital will I go to?", "That is your choice. Nothing is shared with a hospital without your permission."],
-  ["Can you guarantee a visa?", "No. Visa decisions are made by the relevant authorities."],
-  ["What should I send first?", "Only your contact details, country and type of care. Do not send medical reports with your first message."],
-];
-export const destinations = ["India", "Turkey", "Thailand", "United Arab Emirates", "Singapore", "Malaysia"];
+import type { IconName } from "./icons";
 
-const soon = "This page is a placeholder and needs review by a legal professional before launch.";
-export const pages: Record<string, { title: string; intro: string; rows?: Row[] }> = {
-  about: { title: "About MEDIVANTA CARE", intro: "MEDIVANTA CARE is the international medical tourism division of MEDIVANTA, focused on helping patients navigate healthcare journeys across borders.", rows: [
-    ["Our approach", "Organised coordination, clear communication and travel support."],
-    ["Our boundary", "We coordinate. Licensed healthcare professionals provide the medical care."],
-    ["Our vision", "To make cross-border healthcare journeys easier to understand and manage."]] },
-  services: { title: "Medical travel services", intro: "Coordination services. They are separate from medical services provided by licensed professionals.", rows: services },
-  destinations: { title: "Healthcare destinations", intro: "Destinations we are considering. Listing a country does not mean service or hospital partnerships are available there yet.", rows: destinations.map((d): Row => [d, "Coverage under review."]) },
-  "how-it-works": { title: "How it works", intro: "Five stages, from your first message to follow-up.", rows: steps },
-  "patient-support": { title: "Patient support", intro: "Common questions. Please never send medical records by ordinary email.", rows: faqs },
-  contact: { title: "Contact us", intro: "Our email, telephone, WhatsApp and office address will be published here once confirmed." },
-  privacy: { title: "Privacy policy", intro: soon },
-  terms: { title: "Terms and conditions", intro: soon },
-  "medical-disclaimer": { title: "Medical disclaimer", intro: "MEDIVANTA CARE does not provide medical advice, diagnosis or treatment and does not guarantee outcomes. In an emergency, contact your local emergency number. " + soon },
+export const noRecords = "Please do not send medical reports, diagnoses or identity documents.";
+
+export const nav = [
+  ["/about", "About"],
+  ["/services", "Services"],
+  ["/destinations", "Destinations"],
+  ["/how-it-works", "How it works"],
+  ["/patient-support", "Patient support"],
+  ["/contact", "Contact"],
+] as const;
+
+export type Service = { icon: IconName; title: string; short: string; full: string };
+export const services: Service[] = [
+  { icon: "personal_injury", title: "International patient assistance",
+    short: "A dedicated point of contact to answer practical questions and keep your family informed at each stage.",
+    full: "A dedicated coordinator to answer practical questions in plain English and keep your family updated from your first enquiry onward." },
+  { icon: "domain", title: "Hospital coordination",
+    short: "Direct administrative liaison with international patient departments at hospitals you are considering.",
+    full: "Administrative liaison with international patient desks at hospitals you are considering, helping clarify intake requirements." },
+  { icon: "description", title: "Treatment enquiry management",
+    short: "Organising your questions clearly and explaining what a hospital will ask for, so clinical teams can respond efficiently.",
+    full: "Helping you organise written questions and understand what a hospital will ask for, so its team can review your enquiry smoothly." },
+  { icon: "calendar_month", title: "Medical appointment coordination",
+    short: "Aligning consultation dates, diagnostic schedules, and hospital admission windows before you fly.",
+    full: "Aligning consultation dates, diagnostic windows, and hospital admission schedules to fit your travel dates. Only the hospital can confirm an appointment." },
+  { icon: "flight", title: "Travel assistance",
+    short: "Guidance on flight routing, accessible airport transfers, and local transport for patients and companions.",
+    full: "Practical help with flight options, airport pickup arrangements, and accessible local transport for you and a companion." },
+  { icon: "badge", title: "Visa documentation guidance",
+    short: "Clear checklists for medical visa invitations and supporting paperwork required by embassies.",
+    full: "Clear checklists for medical visa invitation letters and supporting paperwork required by embassies." },
+  { icon: "hotel", title: "Accommodation assistance",
+    short: "Helping you find calm, convenient places to stay near the hospital for recovery and family visits.",
+    full: "Guidance on quiet, practical places to stay near the hospital for pre-appointment rest, recovery, and family members." },
+  { icon: "translate", title: "Language and communication support",
+    short: "Coordinating interpretation and clear written summaries so nothing important is lost in translation.",
+    full: "Coordinating interpretation and clear written summaries so you understand every practical step in plain English." },
+  { icon: "assignment_turned_in", title: "Post-travel follow-up coordination",
+    short: "Helping you obtain your discharge notes and schedule remote follow-up check-ins once you are back home.",
+    full: "Helping you obtain your discharge summary from the hospital and scheduling remote follow-up calls once you return home." },
+];
+
+export type Step = { icon: IconName; title: string; short: string; full: string; expect: string };
+export const steps: Step[] = [
+  { icon: "edit_note", title: "Submit your enquiry",
+    short: "Tell us where you live, the type of care you are exploring, and how to reach you. Please do not send medical records.",
+    full: "Share your name, country of residence, the type of care you are exploring, and your preferred contact method. Do not send medical reports, diagnoses, or identity documents in this initial form.",
+    expect: "A short form that asks only for the basics." },
+  { icon: "support_agent", title: "Initial coordination",
+    short: "A coordinator reviews your practical needs, preferred language, and travel timeline in plain English.",
+    full: "A coordinator contacts you in plain English to understand your practical needs, preferred travel timeframe, language support requirements, and whether a family member will travel with you.",
+    expect: "Unhurried answers about logistics, never medical advice or pressure to book." },
+  { icon: "local_hospital", title: "Hospital coordination",
+    short: "With your permission, we contact hospitals you are considering so licensed specialists can review your case and offer appointments.",
+    full: "Once you choose a destination or hospital to enquire with, and with your permission, we contact its international patient department. If its clinicians need your medical records, we explain how to share them securely with the hospital.",
+    expect: "Clear communication of hospital schedules and administrative requirements." },
+  { icon: "flight_takeoff", title: "Travel planning",
+    short: "We help organise flights, nearby accommodation, and visa documentation checklists for you and a companion.",
+    full: "We help you prepare visa documentation checklists, coordinate flight timing around your appointments, arrange accessible airport transfers, and locate calm accommodation near the hospital.",
+    expect: "Practical, step-by-step checklists before departure." },
+  { icon: "verified_user", title: "Continued support",
+    short: "During your stay and after you return home, we coordinate follow-up communication with your care team.",
+    full: "During your stay, we stay available for language and logistical support. After you return home, we help coordinate discharge notes and remote follow-up check-ins with your clinical team.",
+    expect: "Continuity of practical support until you are settled back home." },
+];
+
+export const faqs: [question: string, answer: string][] = [
+  ["Do you give medical advice?", "No. MEDIVANTA CARE provides non-clinical coordination only. Licensed medical professionals at your chosen hospital provide all medical advice, diagnoses, and treatment."],
+  ["Which hospital will I go to?", "You choose the destination and hospital that feel right for you. We help coordinate administrative enquiries with international patient departments."],
+  ["Can you guarantee a visa?", "No. Visa decisions are made solely by the relevant embassy or immigration authority. We provide checklists for supporting documents and hospital invitation letters."],
+  ["What should I send first?", "Start with your name, country of residence, the type of care you are exploring, and how to reach you. Please do not send medical reports, diagnoses, or identity documents."],
+  ["Can a family member travel with me?", "Yes. We coordinate travel and nearby accommodation options with both the patient and a companion in mind. Visa decisions for companions are also made by the relevant authority."],
+];
+
+export const weDo = [
+  ["Coordinate", "Organise hospital enquiries, appointment schedules, and practical logistics in one place."],
+  ["Communicate", "Keep updates clear, timely, and written in plain English for patients and family members."],
+  ["Arrange travel support", "Assist with flights, airport transfers, accommodation options, and visa paperwork checklists."],
+];
+export const weDoNot = [
+  ["Give medical advice", "Only licensed doctors and clinical teams diagnose conditions or recommend treatment."],
+  ["Guarantee outcomes", "Every medical procedure carries clinical risks that your treating specialist will explain directly."],
+  ["Guarantee visas", "Visa decisions are made solely by the relevant embassy or immigration authority."],
+];
+
+/* [name, name as used in a sentence] */
+export const destinations = [
+  ["India", "India"],
+  ["Turkey", "Turkey"],
+  ["Thailand", "Thailand"],
+  ["United Arab Emirates", "the United Arab Emirates"],
+  ["Singapore", "Singapore"],
+  ["Malaysia", "Malaysia"],
+];
+
+export const about: { icon: IconName; title: string; text: string }[] = [
+  { icon: "handshake", title: "Our approach", text: "We communicate in plain English, move at your pace, and keep every logistical step, from enquiry to travel and follow-up, organised through one dedicated coordinator." },
+  { icon: "shield", title: "Our boundary", text: "We are strictly non-clinical coordinators. We do not give medical advice, diagnose conditions, guarantee clinical outcomes, or guarantee visa decisions. Licensed medical professionals provide all clinical care." },
+  { icon: "visibility", title: "Our vision", text: "A world where international patients and their families can explore care abroad with transparent administrative support, clear boundaries, and less unnecessary stress." },
+];
+
+/* Placeholder legal text from the design. A lawyer must replace or approve it before launch. */
+export type Legal = { title: string; intro: string; sections: [heading: string, text: string][] };
+export const legal: Record<"privacy" | "terms" | "disclaimer", Legal> = {
+  privacy: {
+    title: "Privacy policy",
+    intro: "How the details in your enquiry are handled.",
+    sections: [
+      ["Details we ask for", "When you submit an initial enquiry, we only ask for your name, country of residence, general type of care, and contact method."],
+      ["Details we do not want", "Please do not send medical reports, diagnoses, or identity documents through this website."],
+    ],
+  },
+  terms: {
+    title: "Terms and conditions",
+    intro: "The general terms and boundaries for using the MEDIVANTA CARE website and enquiry service.",
+    sections: [
+      ["About this notice", "We write these terms in plain English so patients and family members can read them easily before sharing any contact details."],
+      ["Scope of coordination", "MEDIVANTA CARE provides non-clinical medical travel coordination. Our role is limited to administrative communication, enquiry organisation, travel logistics guidance, accommodation assistance, and language support."],
+      ["Visas and travel", "We provide checklists for visa documentation and travel planning, but we cannot guarantee visa approval, appointment availability, or clinical outcomes. Visa decisions rest solely with the relevant embassy or immigration authority."],
+    ],
+  },
+  disclaimer: {
+    title: "Medical disclaimer",
+    intro: "The boundary between coordination and clinical care.",
+    sections: [
+      ["No medical advice", "MEDIVANTA CARE does not provide medical advice, diagnosis or treatment, and does not guarantee outcomes. All clinical assessments, treatment plans, and medical procedures are provided exclusively by licensed healthcare professionals at your chosen hospital."],
+      ["Emergencies", "This website is not an emergency service. In an emergency, contact your local emergency number immediately."],
+    ],
+  },
 };
