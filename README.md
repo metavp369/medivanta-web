@@ -15,6 +15,12 @@ The form posts to `/api/enquiry`, which emails the enquiry and names the coordin
 
 It stays closed until `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` and `ENQUIRY_TO` are set in Vercel. `.env.example` lists every setting, including the coordinators. Redeploy after a change.
 
+## Personal data
+- `/your-data` lets visitors ask for deletion, a copy, a correction, or to withdraw consent. It posts to `/api/data-request`, which emails the same inbox and opens with the enquiry form.
+- Raise `policyVersion` in `apps/care/app/request-assistance/enquiry.ts` whenever the privacy policy changes.
+- The site sets no cookies and loads nothing from third parties. Adding analytics, ads, chat or embeds means revisiting the privacy page and the need for a consent banner.
+- Font, icon and map licences: `apps/care/public/third-party-licenses.txt`. Add any new font or image there.
+
 ## Draft status
 Logo mark, copy, services, contact details and legal pages await approval. Search indexing is off and the draft banner is on.
 

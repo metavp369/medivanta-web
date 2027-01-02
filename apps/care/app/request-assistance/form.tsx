@@ -2,42 +2,15 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { noRecords } from "../content";
-import { Icon, type IconName } from "../icons";
-import { card, cta, textLink } from "../styles";
+import { FieldError, SendProblem, field, useSend } from "../form-parts";
+import { Icon } from "../icons";
+import { card, cta, inlineLink, textLink } from "../styles";
 import { careTypes, languages, policyVersion, validate, type Enquiry, type Errors } from "./enquiry";
-
-type Status = "editing" | "sending" | "limited" | "failed";
-
-const field =
-  "min-h-12 w-full rounded-field border border-navy/50 px-4 py-2 font-normal aria-invalid:border-2 aria-invalid:border-navy";
-
-function Alert({ icon, title, children }: { icon: IconName; title: string; children: React.ReactNode }) {
-  const box = useRef<HTMLDivElement>(null);
-  // The button is far below this message on a phone, so bring it into view.
-  useEffect(() => box.current?.focus(), []);
-  return (
-    <div ref={box} tabIndex={-1} role="alert" className="flex items-start gap-3 rounded-card border-2 border-navy bg-mist p-4">
-      <Icon name={icon} className="size-6" />
-      <div className="space-y-1"><p className="font-bold">{title}</p><p>{children}</p></div>
-    </div>
-  );
-}
-
-function FieldError({ id, text }: { id: string; text?: string }) {
-  if (!text) return null;
-  return (
-    <p id={id} className="mt-2 flex items-center gap-2 font-bold">
-      <Icon name="error" className="size-5 text-link" />{text}
-    </p>
-  );
-}
 
 export default function Form({ open }: { open: boolean }) {
   const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<Status>("editing");
-  const [reference, setReference] = useState("");
+  const { status, setStatus, reference, post } = useSend("/api/enquiry");
   const [ready, setReady] = useState(false);
-  const attempt = useRef({ body: "", key: "" });
   const done = useRef<HTMLHeadingElement>(null);
   const sending = status === "sending";
   const fill = sending ? "bg-mist" : "bg-white";
@@ -52,7 +25,8 @@ export default function Form({ open }: { open: boolean }) {
     const data = new FormData(form);
     const text = (key: string) => String(data.get(key) ?? "").trim();
     const enquiry: Enquiry = {
-      name: text("name"), country: text("country"), language: text("language"), care: text("care"), reply: text("reply"), consent: data.has("consent"),
+      name: text("name"), country: text("country"), language: text("language"), care: text("care"), reply: text("reply"),
+      adult: data.has("adult"), consent: data.has("consent"),
     };
     const show = (found: Errors) => {
       setErrors(found);
@@ -64,26 +38,8 @@ export default function Form({ open }: { open: boolean }) {
     if (Object.keys(found).length) return show(found);
     setErrors({});
 
-    setStatus("sending");
-    const body = JSON.stringify({ ...enquiry, policyVersion, website: text("website") });
-    // Retrying the same details reuses the key, so the server can avoid a duplicate.
-    if (attempt.current.body !== body) attempt.current = { body, key: crypto.randomUUID() };
-    try {
-      const res = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Idempotency-Key": attempt.current.key },
-        body,
-        signal: AbortSignal.timeout(30_000),
-      });
-      if (res.status === 429) return setStatus("limited");
-      const reply = await res.json();
-      if (res.status === 202 && reply.reference) return setReference(reply.reference);
-      if (res.status === 400 && reply.error?.fields && Object.keys(reply.error.fields).some((key) => key in enquiry))
-        return show(reply.error.fields);
-      setStatus("failed");
-    } catch {
-      setStatus("failed");
-    }
+    const refused = await post({ ...enquiry, policyVersion, website: text("website") });
+    if (refused) show(refused);
   }
 
   if (reference)
@@ -132,19 +88,21 @@ export default function Form({ open }: { open: boolean }) {
     </div>
   );
 
+  const check = (name: "adult" | "consent", label: React.ReactNode) => (
+    <div>
+      <div className="flex items-start gap-3">
+        <input id={name} name={name} type="checkbox" required disabled={sending}
+          aria-invalid={errors[name] ? true : undefined} aria-describedby={errors[name] ? `${name}-error` : undefined}
+          className="size-6 shrink-0 accent-link aria-invalid:outline-2 aria-invalid:outline-navy" />
+        <label htmlFor={name}>{label}</label>
+      </div>
+      <FieldError id={`${name}-error`} text={errors[name]} />
+    </div>
+  );
+
   return (
     <div className="space-y-4">
-      {status === "failed" && (
-        <Alert icon="error" title="We could not send your enquiry just now">
-          The details you entered are still in the form below. Please try sending again.
-        </Alert>
-      )}
-      {status === "limited" && (
-        <Alert icon="schedule" title="Please try again later">
-          We have received several enquiries in a short time. Your details are still on this page. Please wait a few minutes
-          before sending again.
-        </Alert>
-      )}
+      <SendProblem status={status} />
       {!open && (
         <p className="rounded-card border-2 border-navy p-4 font-bold">
           Enquiries are not open yet. You can look through the form, but it cannot be sent.
@@ -159,18 +117,16 @@ export default function Form({ open }: { open: boolean }) {
         {select("care", "Type of care", careTypes)}
         {input("reply", "Email or phone", "Email address or phone number", 150)}
         <div hidden><input name="website" tabIndex={-1} autoComplete="off" aria-label="Leave this empty" /></div>
-        <div>
-          <div className="flex items-start gap-3">
-            <input id="consent" name="consent" type="checkbox" required disabled={sending}
-              aria-invalid={errors.consent ? true : undefined} aria-describedby={errors.consent ? "consent-error" : undefined}
-              className="size-6 shrink-0 accent-link aria-invalid:outline-2 aria-invalid:outline-navy" />
-            <label htmlFor="consent">
-              I agree to MEDIVANTA CARE using these details to contact me about my enquiry, in line with the{" "}
-              <Link href="/privacy" className="font-bold text-link underline underline-offset-4">privacy policy</Link>.
-            </label>
-          </div>
-          <FieldError id="consent-error" text={errors.consent} />
-        </div>
+        <p>
+          We use these details only to reply to you and coordinate the help you ask for. Type of care can reveal something
+          about your health, so you can choose not to say. Sending this form is free and does not commit you to anything.
+          You can <Link href="/your-data" className={inlineLink}>ask us to delete your details</Link> at any time.
+        </p>
+        {check("adult", "I am 18 or older. If this enquiry is for someone else, I have their permission, or I am their parent or guardian.")}
+        {check("consent", <>
+          I agree to MEDIVANTA CARE using these details, including the type of care I chose, to contact me about my enquiry,
+          in line with the <Link href="/privacy" className={inlineLink}>privacy policy</Link>.
+        </>)}
         <button disabled={!open || !ready || sending} aria-busy={sending}
           className={`${cta} px-6 disabled:cursor-not-allowed disabled:opacity-100 ${open ? "disabled:bg-gold/60" : "disabled:bg-mist"}`}>
           {sending && <Icon name="hourglass_top" className="size-5" />}
