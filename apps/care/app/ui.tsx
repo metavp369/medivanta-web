@@ -71,7 +71,7 @@ export function Footer() {
     <footer className="border-t border-mist py-8">
       <div className={`${wrap} space-y-6`}>
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          <p className="h3 font-extrabold tracking-wide">MEDIVANTA CARE</p>
+          <img src="/logo.svg" alt="MEDIVANTA CARE" width={233} height={36} className="self-start" />
           <nav aria-label="Footer" className="flex flex-wrap gap-x-4">
             {nav.map(([href, label]) => <Link key={href} href={href} className={`${link} font-bold`}>{label}</Link>)}
           </nav>
