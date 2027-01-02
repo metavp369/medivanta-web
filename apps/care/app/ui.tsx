@@ -72,8 +72,8 @@ export function Footer() {
       <div className={`${wrap} space-y-6`}>
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div>
-            <p className="h3 font-extrabold tracking-wide">MEDIVANTA CARE</p>
-            <p>Part of MEDIVANTA Global Healthcare Group</p>
+            <img src="/logo.svg" alt="MEDIVANTA CARE" width={233} height={36} />
+            <p className="mt-2">Part of MEDIVANTA Global Healthcare Group</p>
           </div>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-4">
             {nav.map(([href, label]) => <Link key={href} href={href} className={`${link} font-bold`}>{label}</Link>)}

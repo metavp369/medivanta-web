@@ -16,6 +16,6 @@ The form posts to `/api/enquiry`, which emails the enquiry and names the coordin
 It stays closed until `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` and `ENQUIRY_TO` are set in Vercel. `.env.example` lists every setting, including the coordinators. Redeploy after a change.
 
 ## Draft status
-Logo mark, copy, services, contact details and legal pages await approval. Search indexing is off and the draft banner is on.
+Copy, services, contact details and legal pages await approval. The logo is approved, but the trademark search is outstanding. Search indexing is off and the draft banner is on.
 
 Wording lives in `apps/care/app/content.ts`. Colours and type sizes live in `apps/care/app/globals.css`.
