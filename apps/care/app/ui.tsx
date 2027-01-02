@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { faqs, nav, noRecords, type Legal } from "./content";
 import { Icon } from "./icons";
+import { Social } from "./social";
 import { band, cta, wrap } from "./styles";
 
 export function PageIntro({ title, children }: { title: string; children: React.ReactNode }) {
@@ -71,7 +72,10 @@ export function Footer() {
     <footer className="border-t border-mist py-8">
       <div className={`${wrap} space-y-6`}>
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          <img src="/logo.svg" alt="MEDIVANTA CARE" width={233} height={36} className="self-start" />
+          <div className="space-y-2">
+            <img src="/logo.svg" alt="MEDIVANTA CARE" width={233} height={36} />
+            <Social />
+          </div>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-4">
             {nav.map(([href, label]) => <Link key={href} href={href} className={`${link} font-bold`}>{label}</Link>)}
           </nav>
