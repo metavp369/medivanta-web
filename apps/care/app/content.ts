@@ -71,9 +71,9 @@ export const faqs: [question: string, answer: string][] = [
   ["Do you give medical advice?", "No. MEDIVANTA CARE provides non-clinical coordination only. Licensed medical professionals at your chosen hospital provide all medical advice, diagnoses, and treatment."],
   ["Which hospital will I go to?", "You choose the hospital that feels right for you. We coordinate care in India. We help coordinate administrative enquiries with international patient departments."],
   ["Can you guarantee a visa?", "No. Visa decisions are made solely by the relevant embassy or immigration authority. We provide checklists for supporting documents and hospital invitation letters."],
+  ["What does it cost?", "Sending an enquiry is free, and this website does not take payments. If you decide to go ahead, we charge a coordination fee, and you see it in writing before you agree to anything. Some hospitals may also pay us. We will tell you which ones before you choose. Hospital, travel and accommodation costs are separate."],
   ["What should I send first?", "Start with your name, country of residence, preferred language, the type of care you are exploring, and how to reach you. Please do not send medical reports, diagnoses, or identity documents."],
   ["Can a family member travel with me?", "Yes. We coordinate travel and nearby accommodation options with both the patient and a companion in mind. Visa decisions for companions are also made by the relevant authority."],
-  ["Does it cost anything to send an enquiry?", "No. Sending an enquiry is free and does not commit you to anything. This website does not take payments."],
   ["Can I have my details deleted?", "Yes. Use the Your data page, linked at the bottom of every page, to ask for a copy, a correction or deletion, or to withdraw your consent."],
 ];
 
