@@ -1,82 +1,123 @@
 import Link from "next/link";
-import { Header, Footer, wrap } from "./ui";
+import { faqs, services, steps, weDo, weDoNot } from "./content";
+import { Icon } from "./icons";
+import { RouteMap } from "./route-map";
+import { band, card, cta, textLink, wrap } from "./styles";
+import { Closing, Faqs } from "./ui";
 
-import { services, steps, faqs } from "./content";
+function Heading({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="mb-8 max-w-2xl space-y-2">
+      <h2 className="h2">{title}</h2>
+      <p>{children}</p>
+    </div>
+  );
+}
 
-const cta = "inline-block rounded-full bg-gold px-7 py-4 font-bold";
+function Boundary({ title, items, yes }: { title: string; items: string[][]; yes?: boolean }) {
+  const color = yes ? "text-link" : "text-navy";
+  return (
+    <div className={`${card} lg:p-8`}>
+      <h3 className="h3 flex items-center gap-2">
+        <Icon name={yes ? "check_circle" : "cancel"} className={`size-6 ${color}`} />
+        {title}
+      </h3>
+      <ul className="mt-4 space-y-4">
+        {items.map(([name, text]) => (
+          <li key={name} className="flex items-start gap-2">
+            <Icon name={yes ? "check" : "remove"} className={`mt-0.5 size-5 ${color}`} />
+            <div><p className="font-bold">{name}</p><p>{text}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
-    <>
-      <Header />
-      <main>
-        <section className={`${wrap} grid items-center gap-10 py-14 md:grid-cols-2 md:py-20`}>
-          <div>
-            <h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">
-              Your healthcare journey, connected to the world
-            </h1>
-            <p className="mt-6 text-lg">
-              Explore international healthcare options with help for hospital coordination, treatment enquiries and
-              medical travel planning. Medical decisions stay with qualified healthcare providers.
+    <main>
+      <section className={band}>
+        <div className={`${wrap} grid items-center gap-8 lg:grid-cols-12`}>
+          <div className="space-y-4 lg:col-span-7">
+            <h1 className="h1">Treatment in India, coordinated from your first message to your return home</h1>
+            <p className="max-w-prose">
+              We coordinate your hospital, travel, and communication arrangements while licensed medical professionals
+              provide all clinical care.
             </p>
-            <Link href="/request-assistance" className={`${cta} mt-9`}>Get medical assistance</Link>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
+              <Link href="/request-assistance" className={`${cta} px-6`}>Get medical assistance</Link>
+              <a href="#how-it-works" className={textLink}>
+                See how it works <Icon name="arrow_downward" className="size-5" />
+              </a>
+            </div>
           </div>
-          <svg viewBox="0 0 500 400" className="w-full rounded-3xl bg-mist" role="img" aria-label="A flight route from home to treatment abroad">
-            <path d="M70 310C150 130 290 90 420 110" fill="none" stroke="#F39A18" strokeWidth="7" strokeLinecap="round" />
-            <path d="M45 0l-22 6-24-4-20-28h-9l9 28-22-2-9-11h-6l4 17-4 17h6l9-11 22-2-9 28h9l20-28 24-4z" fill="#082B5B" transform="translate(408 109) rotate(9)" />
-            <circle cx="70" cy="310" r="13" fill="#082B5B" />
-            <circle cx="236" cy="142" r="13" fill="#0672B8" />
-            <g fill="#082B5B" fontSize="21" fontWeight="700">
-              <text x="92" y="318">Your home</text>
-              <text x="252" y="180">Consultation</text>
-              <text x="362" y="70">Treatment</text>
-            </g>
-          </svg>
-        </section>
-        <section id="how" className="bg-navy py-20 text-white">
-          <div className={wrap}>
-            <h2 className="text-3xl font-extrabold">How it works</h2>
-            <ol className="mt-12 grid gap-10 md:grid-cols-5 md:gap-0">
-              {steps.map(([title, text], i) => (
-                <li key={title} className="relative border-l-4 border-gold pl-6 md:border-l-0 md:border-t-4 md:pl-0 md:pr-6 md:pt-8">
-                  <span className="absolute -top-[18px] hidden size-8 place-items-center rounded-full bg-gold font-bold text-navy md:grid">{i + 1}</span>
-                  <h3 className="text-lg font-bold">{title}</h3>
-                  <p className="mt-2 text-white/85">{text}</p>
-                </li>
-              ))}
-            </ol>
+          <div className="mx-auto w-full max-w-md rounded-card bg-mist p-4 shadow-card lg:col-span-5">
+            <RouteMap />
           </div>
-        </section>
-        <section id="services" className={`${wrap} py-20`}>
-          <h2 className="text-3xl font-extrabold">What we coordinate</h2>
-          <dl className="mt-8 divide-y divide-mist border-y border-mist">
-            {services.slice(0, 5).map(([name, text]) => (
-              <div key={name} className="grid gap-2 py-6 md:grid-cols-[1fr_2fr]">
-                <dt className="text-lg font-bold">{name}</dt>
-                <dd>{text}</dd>
-              </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" className={`bg-mist ${band}`}>
+        <div className={wrap}>
+          <Heading title="How your coordination works, step by step">
+            One clear coordinator guides you and your family from your first message through your return home.
+          </Heading>
+          <ol className="grid gap-4 lg:grid-cols-5">
+            {steps.map(({ icon, title, short }, i) => (
+              <li key={title} className={`${card} flex items-start gap-4 lg:flex-col lg:p-5`}>
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-mist"><Icon name={icon} /></span>
+                <div className="min-w-0 space-y-2">
+                  <h3 className="h3">{i + 1}. {title}</h3>
+                  <p>{short}</p>
+                </div>
+              </li>
             ))}
-          </dl>
-          <Link href="/services" className="mt-6 inline-block font-bold text-link underline">See all services</Link>
-        </section>
-        <section id="faqs" className={`${wrap} pb-20`}>
-          <h2 className="text-3xl font-extrabold">Questions patients ask</h2>
-          {faqs.map(([q, answer]) => (
-            <details key={q} className="border-b border-mist py-5">
-              <summary className="cursor-pointer text-lg font-bold">{q}</summary>
-              <p className="mt-3 max-w-2xl">{answer}</p>
-            </details>
-          ))}
-        </section>
-        <section id="contact" className="bg-mist py-20">
-          <div className={wrap}>
-            <h2 className="text-3xl font-extrabold">Start with an enquiry</h2>
-            <p className="mb-8 mt-4 max-w-xl">Tell us where you are and the type of care you are looking for.</p>
-            <Link href="/request-assistance" className={cta}>Get medical assistance</Link>
+          </ol>
+          <Link href="/how-it-works" className={`${textLink} mt-6`}>Read each step in detail</Link>
+        </div>
+      </section>
+
+      <section className={band}>
+        <div className={wrap}>
+          <Heading title="Practical support across every stage of travel">
+            Every service is designed to remove administrative stress for patients and families travelling abroad for care.
+          </Heading>
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {services.map(({ icon, title, short }) => (
+              <article key={title} className={`${card} space-y-2 border border-mist`}>
+                <Icon name={icon} />
+                <h3 className="h3">{title}</h3>
+                <p>{short}</p>
+              </article>
+            ))}
           </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+        </div>
+      </section>
+
+      <section className={`bg-mist ${band}`}>
+        <div className={wrap}>
+          <Heading title="Clear boundaries, so you always know where you stand">
+            We are transparent about our role as your coordinator and the boundaries between travel support and clinical care.
+          </Heading>
+          <div className="grid gap-4 md:grid-cols-2">
+            <Boundary title="What we do" items={weDo} yes />
+            <Boundary title="What we don&rsquo;t do" items={weDoNot} />
+          </div>
+        </div>
+      </section>
+
+      <section className={band}>
+        <div className={wrap}>
+          <Heading title="Common questions from patients and families">
+            Straightforward answers before you share any personal details.
+          </Heading>
+          <Faqs items={faqs.slice(0, 4)} className="bg-mist" />
+        </div>
+      </section>
+
+      <Closing title="Ready to talk through your options calmly?"
+        text="Send a brief enquiry to start a clear, unhurried conversation with a coordinator." />
+    </main>
   );
 }

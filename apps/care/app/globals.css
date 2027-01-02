@@ -1,8 +1,15 @@
 @import "tailwindcss";
 @theme {
-  --color-navy:#082B5B; --color-link:#0672B8; --color-gold:#F39A18; --color-mist:#EAF2F8;
+  --color-navy:#082B5B; --color-link:#0672B8; --color-gold:#F39A18; --color-cyan:#00A3E0; --color-mist:#EAF2F8;
   --font-sans:"Manrope Variable",ui-sans-serif,system-ui,sans-serif;
+  --radius-field:12px; --radius-card:20px;
+  --shadow-card:0 8px 24px rgb(8 43 91 / .08);
 }
-html{scroll-behavior:smooth}
+@utility h1 { font-size:34px; line-height:1.15; font-weight:800; text-wrap:balance; @variant md { font-size:48px; } }
+@utility h2 { font-size:26px; line-height:1.25; font-weight:800; text-wrap:balance; @variant md { font-size:32px; } }
+@utility h3 { font-size:20px; line-height:1.4; font-weight:700; }
+html{scroll-behavior:smooth;scroll-padding-top:96px} /* clears the sticky header */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 :focus-visible{outline:3px solid var(--color-link);outline-offset:3px}
+/* Link blue is too dark to see on navy. */
+.bg-navy :focus-visible{outline-color:#fff}
